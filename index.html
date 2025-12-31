@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Voucher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 text-white">
+
+    <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-[2.5rem] shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="p-6 border-b border-zinc-800/50 flex justify-between items-center bg-zinc-800/20">
+            <span class="text-zinc-500 text-[10px] font-bold tracking-[0.2em] uppercase">Private Pass 2026</span>
+            <div class="flex gap-1">
+                <div class="w-2 h-2 rounded-full bg-red-500/50 animate-pulse"></div>
+                <div class="w-2 h-2 rounded-full bg-zinc-700"></div>
+            </div>
+        </div>
+
+        <!-- Main Card Body -->
+        <div class="p-8 text-center">
+            <div id="icon-bg" class="w-24 h-24 bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-6 transition-all duration-1000">
+                <svg id="heart" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500 transition-all duration-700">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-light tracking-tight mb-2">Forehead Kiss Pass</h1>
+            <!-- Geänderter Text hier -->
+            <p class="text-zinc-500 text-sm px-4 leading-relaxed italic">Happy New Year Pwincess.</p>
+
+            <div class="mt-10 space-y-4 text-left bg-black/40 p-5 rounded-2xl border border-zinc-800/50">
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-500 text-[11px] uppercase tracking-widest">Sender</span>
+                    <!-- Dein Name hier -->
+                    <span class="text-zinc-200 text-xs font-semibold uppercase tracking-wider">Farid</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-500 text-[11px] uppercase tracking-widest">Valid Until</span>
+                    <span class="text-zinc-200 text-xs font-semibold uppercase">Dec 31, 2026</span>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-zinc-800">
+                    <span class="text-zinc-500 text-[11px] uppercase tracking-widest">Status</span>
+                    <span id="status" class="text-emerald-500 text-xs font-bold uppercase tracking-widest">Available</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="px-8 pb-8">
+            <button id="redeemBtn" onclick="redeem()" class="w-full bg-white text-black py-4 rounded-2xl font-bold text-sm tracking-widest transition-all active:scale-95 shadow-lg shadow-white/5">
+                REDEEM PASS
+            </button>
+            <p id="redeemText" class="hidden text-center text-zinc-500 text-[10px] mt-4 italic font-light">
+                Successfully claimed. Happy New Year!
+            </p>
+        </div>
+
+        <!-- Decorative Barcode -->
+        <div class="h-14 bg-zinc-950/50 flex flex-col items-center justify-center opacity-30">
+            <div class="flex gap-1.5 h-4 mb-1">
+                <div class="w-0.5 h-full bg-white"></div><div class="w-1.5 h-full bg-white"></div><div class="w-0.5 h-full bg-white"></div><div class="w-1 h-full bg-white"></div><div class="w-0.5 h-full bg-white"></div><div class="w-2 h-full bg-white"></div>
+            </div>
+            <span class="text-[7px] tracking-[0.5em] text-white">FARID-PREMIUM-2026</span>
+        </div>
+    </div>
+
+    <script>
+        function redeem() {
+            const btn = document.getElementById('redeemBtn');
+            const status = document.getElementById('status');
+            const text = document.getElementById('redeemText');
+            const heart = document.getElementById('heart');
+            const bg = document.getElementById('icon-bg');
+
+            btn.innerHTML = 'REDEEMED';
+            btn.disabled = true;
+            btn.className = 'w-full bg-zinc-800 text-zinc-500 py-4 rounded-2xl font-bold text-sm tracking-widest cursor-not-allowed';
+            
+            status.innerHTML = 'Claimed';
+            status.className = 'text-zinc-500 text-xs font-bold uppercase tracking-widest';
+            
+            text.classList.remove('hidden');
+            
+            heart.setAttribute('fill', '#ef4444');
+            heart.setAttribute('stroke', '#ef4444');
+            bg.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+            bg.style.transform = 'scale(1.1)';
+
+            // Sparkle effect
+            for(let i=0; i<15; i++) {
+                setTimeout(createSparkle, i * 80);
+            }
+        }
+
+        function createSparkle() {
+            const el = document.createElement('div');
+            el.innerHTML = '✨';
+            el.style.position = 'fixed';
+            el.style.left = (Math.random() * 80 + 10) + 'vw';
+            el.style.top = (Math.random() * 80 + 10) + 'vh';
+            el.style.fontSize = '24px';
+            el.style.pointerEvents = 'none';
+            el.style.zIndex = '100';
+            document.body.appendChild(el);
+            
+            const anim = el.animate([
+                { transform: 'scale(0) rotate(0deg)', opacity: 0 },
+                { transform: 'scale(1.2) rotate(180deg)', opacity: 1 },
+                { transform: 'scale(0) rotate(360deg)', opacity: 0 }
+            ], { duration: 1500 });
+
+            anim.onfinish = () => el.remove();
+        }
+    </script>
+</body>
+</html>
+
